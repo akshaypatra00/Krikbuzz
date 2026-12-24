@@ -64,6 +64,7 @@ export default function App() {
   const [transitionActive, setTransitionActive] = useState(false);
   const [transitionKey, setTransitionKey] = useState(0);
   const pendingLocationRef = useRef(location);
+  const activeRef = useRef(false);
   const isFirstRender = useRef(true);
 
   useEffect(() => {
@@ -73,6 +74,15 @@ export default function App() {
     }
     if (location.pathname === pendingLocationRef.current.pathname) return;
     pendingLocationRef.current = location;
+
+    // If a transition is already mid-flight (e.g. RequireAuth redirect),
+    // update the underlying route without restarting and locking the overlay.
+    if (activeRef.current) {
+      setDisplayLocation(location);
+      return;
+    }
+
+    activeRef.current = true;
     setTransitionKey((k) => k + 1);
     setTransitionActive(true);
   }, [location]);
@@ -83,6 +93,7 @@ export default function App() {
   }, []);
 
   const handleComplete = useCallback(() => {
+    activeRef.current = false;
     setTransitionActive(false);
   }, []);
 
