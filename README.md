@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Krikbuzz Live
 
 A mobile-friendly web app that follows a cricket match bowled by our own server. Fans sign in, watch the score, predict the over, chat, and ask questions about the match.
