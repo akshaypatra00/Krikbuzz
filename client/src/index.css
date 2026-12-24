@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, sans-serif;
+  --color-pitch: var(--kb-pitch);
+  --color-card: var(--kb-card);
+  --color-line: var(--kb-line);
+  --color-lime: var(--kb-lime);
+  --color-amber: var(--kb-amber);
+  --color-cream: var(--kb-cream);
+  --color-mist: var(--kb-mist);
+  --color-danger: var(--kb-danger);
+  --color-background: var(--kb-pitch);
+  --color-foreground: var(--kb-cream);
+  --color-muted: color-mix(in srgb, var(--kb-cream) 6%, var(--kb-pitch));
+  --color-muted-foreground: var(--kb-mist);
+  --color-primary: var(--kb-lime);
+  --color-primary-foreground: #ffffff;
+  --color-border: var(--kb-line);
+}
+
+:root,
+html[data-theme="light"] {
+  --kb-pitch: #FFF4DE;
+  --kb-card: #FFF9EE;
+  --kb-line: rgba(0, 0, 0, 0.14);
+  --kb-lime: #FB542B;
+  --kb-amber: #D9441F;
+  --kb-cream: #000000;
+  --kb-mist: rgba(0, 0, 0, 0.65);
+  --kb-danger: #C92A2A;
+}
+
+html[data-theme="dark"] {
+  --kb-pitch: #000000;
+  --kb-card: #0E0E0E;
+  --kb-line: rgba(255, 244, 222, 0.16);
+  --kb-lime: #FB542B;
+  --kb-amber: #FF7854;
+  --kb-cream: #FFF4DE;
+  --kb-mist: rgba(255, 244, 222, 0.68);
+  --kb-danger: #FF5A4E;
+}
+
+html {
+  background: var(--color-pitch);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-pitch);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+@keyframes cricketBounce {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate(22px, -28px) rotate(180deg);
+  }
+  75% {
+    transform: translate(34px, -4px) rotate(290deg);
+  }
+}
+
+@keyframes bailLeft {
+  0%, 50%, 100% { transform: translate(0, 0) rotate(0deg); }
+  70% { transform: translate(-4px, -6px) rotate(-18deg); }
+}
+
+@keyframes bailRight {
+  0%, 50%, 100% { transform: translate(0, 0) rotate(0deg); }
+  70% { transform: translate(4px, -6px) rotate(18deg); }
+}
+
+@keyframes cricketArc {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(26px, -16px); }
+}
+
+@keyframes batSwing {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+.animate-cricket-bounce {
+  animation: cricketBounce 1.15s ease-in-out infinite;
+}
+
+.animate-bail-left {
+  animation: bailLeft 1.15s ease-in-out infinite;
+}
+
+.animate-bail-right {
+  animation: bailRight 1.15s ease-in-out infinite;
+}
+
+.animate-cricket-arc {
+  animation: cricketArc 2.4s ease-in-out infinite;
+}
+
+.animate-bat-swing {
+  animation: batSwing 2.4s ease-in-out infinite;
+}
