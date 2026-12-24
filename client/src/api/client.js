@@ -45,7 +45,12 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(data.error || 'Request failed');
+    const rawError = data?.error;
+    const message =
+      typeof rawError === 'string'
+        ? rawError
+        : rawError?.message || data?.message || `Request failed (${response.status})`;
+    const error = new Error(message);
     error.status = response.status;
     throw error;
   }
