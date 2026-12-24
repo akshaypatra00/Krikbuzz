@@ -127,8 +127,8 @@ export function StepStack({
       const { aspect: cardAspect } = settings.current;
       const w =
         W < 640
-          ? Math.min(W * 0.74, 320)
-          : Math.min(W * 0.28, 360, (H * 0.56) / cardAspect);
+          ? Math.min(W * 0.72, 300, (H * 0.42) / cardAspect)
+          : Math.min(W * 0.25, 330, (H * 0.44) / cardAspect);
       size = { w, h: w * cardAspect };
       els.forEach((el) => {
         el.style.width = `${w}px`;
@@ -197,7 +197,7 @@ export function StepStack({
         const sway = Math.sin(clock * 0.8 + i * 1.7);
         const y =
           (1 - x) * (H / 2 + size.h * 0.95) -
-          back * size.h * 0.065 +
+          back * size.h * 0.052 +
           sway * 3 * rest;
         const z = Math.sin(Math.PI * up) * 60;
         const rx = 12 * (1 - up) + lean.x * 8 * up;
@@ -283,7 +283,7 @@ export function StepStack({
         {children}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[62%] -translate-y-1/2 overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-[65%] -translate-y-1/2 overflow-hidden"
         >
           <div
             data-band
@@ -304,7 +304,7 @@ export function StepStack({
 
         <div
           data-deck
-          className="pointer-events-none absolute top-[62%] left-1/2 h-0 w-0"
+          className="pointer-events-none absolute top-[65%] left-1/2 h-0 w-0"
           style={{ perspectiveOrigin: '0 0' }}
           aria-hidden="true"
         >

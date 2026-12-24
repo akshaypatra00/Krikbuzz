@@ -40,11 +40,20 @@ export async function bowlNext() {
   if (!cursor) await hydrate();
   const result = deliver(cursor, rollOutcome(), teams);
   seq += 1;
-  const saved = await Ball.create({
-    matchId: MATCH_ID,
-    seq,
-    ...result.ball,
-  });
+  let saved;
+  try {
+    saved = await Ball.create({
+      matchId: MATCH_ID,
+      seq,
+      ...result.ball,
+    });
+  } catch (err) {
+    if (err?.code === 11000) {
+      await hydrate();
+      return null;
+    }
+    throw err;
+  }
   cursor = result.cursor;
   await Match.updateOne(
     { id: MATCH_ID },
