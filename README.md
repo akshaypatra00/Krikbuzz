@@ -23,7 +23,7 @@ Brevo needs `BREVO_API_KEY` and `BREVO_SENDER_EMAIL`. The sender address must al
 
 ```bash
 cd krikbuzz-live
-copy .env.example .env
+
 npm install
 npm install --prefix server
 npm install --prefix client
