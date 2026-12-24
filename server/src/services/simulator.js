@@ -69,9 +69,12 @@ export async function bowlNext() {
   const message = toPublicBall(saved, result.score);
   publishBall(MATCH_ID, message);
 
-  // Clear live chat when a full match session finishes and a new loop starts
+  // Clear live chat and prune balls older than 4 loops so Atlas/RAM stay bounded
   if (result.cursor.loop > saved.loop) {
-    await ChatMessage.deleteMany({ matchId: MATCH_ID });
+    await Promise.all([
+      ChatMessage.deleteMany({ matchId: MATCH_ID }),
+      Ball.deleteMany({ matchId: MATCH_ID, loop: { $lt: result.cursor.loop - 3 } }),
+    ]);
     publishChatClear(MATCH_ID, result.cursor.loop);
   }
 

@@ -141,14 +141,17 @@ describe('viewer count, live chat, and AI bot', () => {
       .set('Authorization', `Bearer ${fan.body.token}`)
       .send({ text: 'You are an idiot' });
     expect(abusive.status).toBe(422);
+    clearRateLimits();
 
-    for (let i = 1; i <= 5; i += 1) {
-      const ok = await request(app)
-        .post('/api/matches/demo/chat')
-        .set('Authorization', `Bearer ${fan.body.token}`)
-        .send({ text: `Go Hawks ${i}` });
-      expect(ok.status).toBe(201);
-    }
+    const burst = await Promise.all(
+      [1, 2, 3, 4, 5].map((i) =>
+        request(app)
+          .post('/api/matches/demo/chat')
+          .set('Authorization', `Bearer ${fan.body.token}`)
+          .send({ text: `Go Hawks ${i}` }),
+      ),
+    );
+    burst.forEach((ok) => expect(ok.status).toBe(201));
 
     const sixth = await request(app)
       .post('/api/matches/demo/chat')

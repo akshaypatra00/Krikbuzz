@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import gsap from 'gsap';
 
 const W = 1920;
@@ -48,7 +48,7 @@ export function ScribbleTransition({ active, transitionKey, color = '#FB542B', o
 
   const bands = useMemo(() => buildBands(BANDS, 1), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!active) return undefined;
 
     const root = rootRef.current;
@@ -63,43 +63,45 @@ export function ScribbleTransition({ active, transitionKey, color = '#FB542B', o
       return undefined;
     }
 
-    root.style.setProperty('--hw-accent', color);
-    gsap.set(root, { visibility: 'visible' });
-    gsap.set(solid, { opacity: 0 });
+    const ctx = gsap.context(() => {
+      root.style.setProperty('--hw-accent', color);
+      gsap.set(root, { autoAlpha: 1, visibility: 'visible' });
+      gsap.set(solid, { opacity: 0 });
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(root, { visibility: 'hidden' });
-        onCompleteRef.current?.();
-      },
-    });
+      const tl = gsap.timeline({
+        onComplete: () => {
+          gsap.set(root, { visibility: 'hidden' });
+          onCompleteRef.current?.();
+        },
+      });
 
-    // 0 -> 0.42s: bands scribble on (staggered, alternating direction)
-    paths.forEach((p, i) => {
-      const len = p.getTotalLength();
-      gsap.set(p, { strokeDasharray: len, strokeDashoffset: i % 2 ? -len : len });
-      tl.to(p, { strokeDashoffset: 0, duration: 0.28, ease: 'power2.in' }, 0.022 * i);
-    });
+      // 0 -> 0.42s: bands scribble on (staggered, alternating direction)
+      paths.forEach((p, i) => {
+        const len = p.getTotalLength() || 2400;
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: i % 2 ? -len : len });
+        tl.to(p, { strokeDashoffset: 0, duration: 0.28, ease: 'power2.in' }, 0.022 * i);
+      });
 
-    // Solid backstop snaps in beneath the finished scribble, then swap route at full coverage
-    tl.to(solid, { opacity: 1, duration: 0.07, ease: 'none' }, 0.39);
-    tl.call(() => {
-      onMidpointRef.current?.();
-    }, [], 0.46);
+      // Solid backstop snaps in beneath the finished scribble, then swap route at full coverage
+      tl.to(solid, { opacity: 1, duration: 0.07, ease: 'none' }, 0.39);
+      tl.call(() => {
+        onMidpointRef.current?.();
+      }, [], 0.46);
 
-    // Clear: backstop lifts and bands scribble off the opposite way
-    tl.to(solid, { opacity: 0, duration: 0.09, ease: 'none' }, 0.56);
-    paths.forEach((p, i) => {
-      const len = p.getTotalLength();
-      tl.to(
-        p,
-        { strokeDashoffset: i % 2 ? len : -len, duration: 0.28, ease: 'power2.out' },
-        0.56 + 0.02 * i,
-      );
-    });
+      // Clear: backstop lifts and bands scribble off the opposite way
+      tl.to(solid, { opacity: 0, duration: 0.09, ease: 'none' }, 0.56);
+      paths.forEach((p, i) => {
+        const len = p.getTotalLength() || 2400;
+        tl.to(
+          p,
+          { strokeDashoffset: i % 2 ? len : -len, duration: 0.28, ease: 'power2.out' },
+          0.56 + 0.02 * i,
+        );
+      });
+    }, rootRef);
 
     return () => {
-      tl.kill();
+      ctx.revert();
     };
   }, [active, transitionKey, color]);
 

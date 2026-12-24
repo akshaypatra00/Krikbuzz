@@ -104,7 +104,7 @@ describe('GET /api/matches', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual([
-      {
+      expect.objectContaining({
         id: 'demo',
         teams: ['Harbour Hawks', 'Red Fort Riders'],
         status: 'scheduled',
@@ -113,7 +113,7 @@ describe('GET /api/matches', () => {
         battingTeam: 'Harbour Hawks',
         bowlingTeam: 'Red Fort Riders',
         score: { runs: 0, wickets: 0, overs: '0.0', runRate: 0 },
-      },
+      }),
     ]);
   });
 

@@ -10,7 +10,11 @@ export function createApp() {
   const { clientOrigin } = getConfig();
 
   app.disable('x-powered-by');
-  app.use(cors({ origin: clientOrigin }));
+  const origins = String(clientOrigin || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  app.use(cors({ origin: origins.length <= 1 ? origins[0] || true : origins }));
   app.use(express.json({ limit: '32kb' }));
 
   app.get('/api/health', (req, res) => {

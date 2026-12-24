@@ -10,6 +10,14 @@ const { port, mongoUri } = getConfig();
 const app = createApp();
 const server = createServer(app);
 
+process.on('unhandledRejection', (err) => {
+  console.error('Unhandled promise rejection:', err);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', err);
+});
+
 await connectDb(mongoUri);
 await seedDemoMatch();
 attachWebSocket(server);
