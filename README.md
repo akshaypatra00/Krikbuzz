@@ -162,6 +162,3 @@ flowchart LR
 | `GET /api/matches/:id/leaderboard` | Ranked prediction points | `200` | Returned ranked `leaderboard` (`rank`, `userId`, `userName`, `points`, `predictions`) |
 | `POST /api/matches/:id/chat` | Post moderated chat message (`{text}`) | `201` | Created message (`type: "chat"`, `loop: 51`) |
 
-### Production Build Verification
-- **Client**: `npm.cmd --prefix "d:\accio project\krikbuzz-live\client" run build` — `vite build` succeeded (`2752 modules transformed`, built in `5.65s`).
-- **Server syntax checks**: `node --check` passed on modified server modules (`ChatMessage.js`, `matches.js`, `simulator.js`, `hub.js`).
